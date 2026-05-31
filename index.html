@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today's Rock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <section class="intro-screen screen is-active" id="introScreen" aria-label="오늘의 락 인트로">
+      <p class="tiny-label">Daily Home Festival</p>
+      <div class="cover-arc" id="introCoverArc" aria-label="오늘의 앨범 라인업"></div>
+      <div class="intro-copy">
+        <h1>TODAY'S ROCK</h1>
+        <p id="introDate">오늘의 라인업</p>
+        <button class="intro-play" id="introPlayBtn" type="button">PLAY</button>
+      </div>
+    </section>
+
+    <section class="player-screen screen" id="playerScreen" aria-label="락 페스티벌 재생 화면">
+      <header class="stage-header">
+        <button class="back-button" id="backBtn" type="button">LINEUP</button>
+        <div>
+          <p class="tiny-label">Now On Stage</p>
+          <strong id="playlistTitle">TODAY'S ROCK</strong>
+        </div>
+      </header>
+
+      <section class="stage" id="stage">
+        <div class="stage-mark mark-a">DST</div>
+        <div class="stage-mark mark-b">LIVE ROOM</div>
+        <div class="stage-mark mark-c">THENCE</div>
+
+        <div class="wave-halo" aria-hidden="true"></div>
+        <div class="scratch-lines" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <article class="active-cover" id="activeCover"></article>
+
+        <div class="track-type">
+          <h2 id="trackTitle">DOIN' STUPID THINGS CLUB</h2>
+          <p id="trackArtist">Sample Band</p>
+        </div>
+
+        <div class="equalizer" id="equalizer" aria-hidden="true"></div>
+        <div class="sticker-layer" id="stickerLayer"></div>
+      </section>
+
+      <aside class="control-dock">
+        <div class="playlist-strip" id="playlistStrip" aria-label="플레이리스트"></div>
+
+        <div class="transport">
+          <button id="prevBtn" type="button" aria-label="이전 곡">PREV</button>
+          <button id="playBtn" class="main-play" type="button" aria-label="재생 또는 일시정지">PAUSE</button>
+          <button id="nextBtn" type="button" aria-label="다음 곡">NEXT</button>
+        </div>
+
+        <div class="progress-wrap">
+          <span id="currentTime">0:00</span>
+          <div class="progress-track" id="progressTrack">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span id="duration">0:34</span>
+        </div>
+
+        <div class="decorate-tools">
+          <div class="emoji-grid" id="emojiGrid" aria-label="이모지 스티커 선택"></div>
+          <div class="typo-tools">
+            <input id="typoInput" maxlength="22" value="LOUDER!" aria-label="배치할 타이포 문구">
+            <button id="emojiMode" class="is-selected" type="button">EMOJI</button>
+            <button id="textMode" type="button">TYPO</button>
+            <button id="clearDecor" type="button">CLEAR</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
