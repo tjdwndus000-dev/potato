@@ -145,12 +145,22 @@ button {
   text-transform: uppercase;
 }
 
+.cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
 .cover-card::before {
   content: "";
   position: absolute;
   inset: 12px;
   border: 2px solid currentColor;
   opacity: 0.28;
+  z-index: 2;
 }
 
 .cover-card::after {
@@ -163,6 +173,43 @@ button {
   border: 2px solid currentColor;
   border-radius: 50%;
   opacity: 0.48;
+  z-index: 2;
+}
+
+.cover-card.has-image {
+  color: var(--ink);
+  background: #111;
+}
+
+.cover-card.has-image::before,
+.cover-card.has-image::after {
+  opacity: 0;
+}
+
+.cover-card.has-image .cover-title,
+.cover-card.has-image .cover-code,
+.cover-card.has-image .cover-meta {
+  opacity: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.86);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.cover-card.has-image:hover::before,
+.cover-card.has-image:focus-visible::before,
+.cover-card.has-image:hover::after,
+.cover-card.has-image:focus-visible::after,
+.cover-card.has-image:hover .cover-title,
+.cover-card.has-image:focus-visible .cover-title,
+.cover-card.has-image:hover .cover-code,
+.cover-card.has-image:focus-visible .cover-code,
+.cover-card.has-image:hover .cover-meta,
+.cover-card.has-image:focus-visible .cover-meta {
+  opacity: 1;
+}
+
+.cover-card.has-image:hover .cover-image,
+.cover-card.has-image:focus-visible .cover-image {
+  filter: brightness(0.46) saturate(1.05);
 }
 
 .cover-card strong,
@@ -210,7 +257,6 @@ button {
   margin-top: 16px;
   padding-top: 10px;
   border-top: 1px solid currentColor;
-  opacity: 0;
   transform: translateY(8px);
   transition: opacity 160ms ease, transform 160ms ease;
 }
@@ -237,11 +283,12 @@ button {
 
 .intro-copy h1 {
   margin: 0;
-  font-family: "Courier New", monospace;
-  font-size: clamp(3rem, 8vw, 7.5rem);
-  font-weight: 400;
-  line-height: 0.9;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(3.2rem, 8.4vw, 7.8rem);
+  font-weight: 900;
+  line-height: 0.84;
   letter-spacing: 0;
+  text-transform: uppercase;
 }
 
 .intro-copy p {
@@ -330,6 +377,7 @@ button {
   opacity: 0.74;
   filter: blur(1px);
   transform: translateX(-50%);
+  display: none;
 }
 
 .stage-mark {
@@ -398,8 +446,8 @@ button {
   z-index: 4;
   left: 50%;
   top: 44%;
-  width: min(480px, 74vw);
-  transform: translate(-50%, -50%) rotate(-2deg);
+  width: min(680px, 82vw);
+  transform: translate(-50%, -50%) rotate(-3deg) skewX(-4deg);
   text-align: center;
   pointer-events: none;
 }
@@ -407,15 +455,17 @@ button {
 .track-type h2 {
   margin: 0;
   color: var(--ink);
-  font-family: "Comic Sans MS", "Marker Felt", "Courier New", cursive;
-  font-size: clamp(3rem, 8.6vw, 7.2rem);
-  font-weight: 400;
-  line-height: 0.72;
+  font-family: Impact, "Arial Black", Haettenschweiler, sans-serif;
+  font-size: clamp(3.4rem, 9vw, 8rem);
+  font-weight: 900;
+  line-height: 0.78;
   letter-spacing: 0;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
-  text-shadow: 2px 2px 0 #050505;
+  text-transform: uppercase;
+  -webkit-text-stroke: 2px rgba(5, 5, 5, 0.72);
+  text-shadow:
+    4px 4px 0 #050505,
+    -2px 2px 0 #050505,
+    0 10px 0 rgba(5, 5, 5, 0.45);
 }
 
 .track-type p {
@@ -425,67 +475,6 @@ button {
   font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
-}
-
-.wave-halo {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 42%;
-  width: min(56vw, 520px);
-  aspect-ratio: 1;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  opacity: 0.5;
-  transform: translate(-50%, -50%);
-  animation: haloPulse 1.6s ease-in-out infinite;
-}
-
-.wave-halo::before,
-.wave-halo::after {
-  content: "";
-  position: absolute;
-  inset: 13%;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-}
-
-.wave-halo::after {
-  inset: 28%;
-}
-
-.scratch-lines {
-  position: absolute;
-  z-index: 2;
-  left: 16%;
-  right: 16%;
-  top: 24%;
-  display: grid;
-  gap: 18px;
-  pointer-events: none;
-}
-
-.scratch-lines span {
-  height: 3px;
-  background: var(--accent);
-  opacity: 0.72;
-  transform: rotate(-2deg) scaleX(0.62);
-  animation: scratchMove 0.58s steps(2, end) infinite;
-}
-
-.scratch-lines span:nth-child(2) {
-  transform: rotate(1deg) scaleX(0.84);
-  animation-delay: -0.2s;
-}
-
-.scratch-lines span:nth-child(3) {
-  transform: rotate(-4deg) scaleX(0.46);
-  animation-delay: -0.35s;
-}
-
-.scratch-lines span:nth-child(4) {
-  transform: rotate(3deg) scaleX(0.72);
-  animation-delay: -0.48s;
 }
 
 .equalizer {
@@ -512,8 +501,6 @@ button {
 }
 
 body:not(.is-playing) .eq-bar,
-body:not(.is-playing) .wave-halo,
-body:not(.is-playing) .scratch-lines span,
 body:not(.is-playing) .decor-item {
   animation-play-state: paused;
 }
@@ -532,16 +519,20 @@ body:not(.is-playing) .decor-item {
   touch-action: none;
   cursor: grab;
   filter: drop-shadow(3px 3px 0 #000);
-  animation: stickerMove 1.2s ease-in-out infinite;
+  transform: translate(-50%, calc(-50% - var(--bounce, 0px))) rotate(var(--rot)) scale(var(--pulse, 1));
+  transition: transform 90ms linear;
 }
 
 .decor-item.is-dragging {
   z-index: 9;
   cursor: grabbing;
+  transition: none;
 }
 
-.emoji-sticker {
-  font-size: clamp(2rem, 4vw, 3.6rem);
+.image-sticker {
+  width: clamp(48px, 8vw, 92px);
+  height: auto;
+  object-fit: contain;
 }
 
 .typo-sticker {
@@ -595,7 +586,9 @@ body:not(.is-playing) .decor-item {
 }
 
 .strip-cover small,
-.strip-cover .cover-code {
+.strip-cover .cover-code,
+.strip-cover .cover-title,
+.strip-cover .cover-meta {
   display: none;
 }
 
@@ -661,8 +654,17 @@ body:not(.is-playing) .decor-item {
 .emoji-grid button {
   min-width: 0;
   padding: 0;
+  display: grid;
+  place-items: center;
   font-family: Apple Color Emoji, "Segoe UI Emoji", sans-serif;
   font-size: 1rem;
+}
+
+.emoji-grid img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .typo-tools {
@@ -685,21 +687,6 @@ body:not(.is-playing) .decor-item {
 @keyframes pulseBar {
   0%, 100% { transform: scaleY(0.35); opacity: 0.52; }
   50% { transform: scaleY(1); opacity: 1; }
-}
-
-@keyframes haloPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.3; }
-  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.58; }
-}
-
-@keyframes scratchMove {
-  0%, 100% { opacity: 0.35; translate: -10px 0; }
-  50% { opacity: 0.9; translate: 10px 0; }
-}
-
-@keyframes stickerMove {
-  0%, 100% { transform: translate(-50%, -50%) rotate(var(--rot)) scale(1); }
-  50% { transform: translate(-50%, -57%) rotate(calc(var(--rot) * -1)) scale(1.05); }
 }
 
 @keyframes slideLineup {

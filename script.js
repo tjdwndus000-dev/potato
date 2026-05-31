@@ -1,12 +1,12 @@
 // Replace these sample entries with real daily playlist data when audio and covers are ready.
 const playlist = [
   {
-    title: "DOIN' STUPID THINGS CLUB",
-    artist: "Sample Band",
-    cover: "assets/covers/cover-1.jpg",
+    title: "Highway to Hell",
+    artist: "ACDC",
+    cover: "public 2/images-10.jpeg",
     audio: "assets/audio/track-1.mp3",
     duration: 34,
-    releaseYear: "2026",
+    releaseYear: "1979",
     accentColor: "#f2e85c",
     coverBg: "#f2e85c",
     inkColor: "#111111"
@@ -14,7 +14,7 @@ const playlist = [
   {
     title: "RISE AND SHINE",
     artist: "Sample Band",
-    cover: "assets/covers/cover-2.jpg",
+    cover: "public 2/R-018_9473862_US.jpg",
     audio: "assets/audio/track-2.mp3",
     duration: 38,
     releaseYear: "2025",
@@ -25,7 +25,7 @@ const playlist = [
   {
     title: "DEGLORIFYING CEOS",
     artist: "Sample Band",
-    cover: "assets/covers/cover-3.jpg",
+    cover: "public 2/1059819.jpg",
     audio: "assets/audio/track-3.mp3",
     duration: 36,
     releaseYear: "2024",
@@ -34,12 +34,12 @@ const playlist = [
     inkColor: "#111111"
   },
   {
-    title: "THEY FLED FROM WEB2",
-    artist: "Sample Band",
-    cover: "assets/covers/cover-4.jpg",
+    title: "Plug in Baby",
+    artist: "Muse",
+    cover: "public 2/RKL4LcMrqVRg0GCMbsYpiN7zNgvyAxRHS0DOsvtulJfVbjfnusrf7OxWoX37ObMyMKDnoQ4tD1MXs_QUgbKb7Q.webp",
     audio: "assets/audio/track-4.mp3",
     duration: 41,
-    releaseYear: "2026",
+    releaseYear: "2001",
     accentColor: "#ff6b18",
     coverBg: "#ff6b18",
     inkColor: "#111111"
@@ -47,7 +47,7 @@ const playlist = [
   {
     title: "KEY SOFT SKILLS",
     artist: "Sample Band",
-    cover: "assets/covers/cover-5.jpg",
+    cover: "public 2/NirvanaNevermindalbumcover.jpg",
     audio: "assets/audio/track-5.mp3",
     duration: 33,
     releaseYear: "2023",
@@ -57,14 +57,21 @@ const playlist = [
   }
 ];
 
-const emojis = ["🎸", "🥁", "🎤", "🤘", "⚡", "🔥", "💥", "⭐", "🖤"];
+const stickerImages = [
+  "public/emoji 1.png",
+  "public/image 2.png",
+  "public/image 3.png",
+  "public/image 4.png",
+  "public/image 5.png",
+  "public/image 6.png",
+  "public/image 7.png"
+];
 const fallbackTickMs = 100;
 
 const state = {
   currentIndex: 0,
   isPlaying: false,
   hasEntered: false,
-  selectedEmoji: "🎸",
   mode: "emoji",
   virtualTime: 0,
   timer: null,
@@ -208,14 +215,13 @@ function renderPlaylistStrip() {
 
 function renderEmojiGrid() {
   els.emojiGrid.innerHTML = "";
-  emojis.forEach((emoji) => {
+  stickerImages.forEach((src, index) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = emoji;
-    button.className = emoji === state.selectedEmoji ? "is-selected" : "";
-    button.setAttribute("aria-label", `${emoji} 스티커 선택`);
+    button.className = index === 0 ? "is-selected" : "";
+    button.setAttribute("aria-label", "랜덤 이미지 스티커 모드");
+    button.innerHTML = `<img src="${src}" alt="">`;
     button.addEventListener("click", () => {
-      state.selectedEmoji = emoji;
       els.emojiGrid.querySelectorAll("button").forEach((item) => item.classList.remove("is-selected"));
       button.classList.add("is-selected");
       setMode("emoji");
@@ -240,7 +246,7 @@ function renderEqualizer() {
 
 function createCoverCard(track, className) {
   const card = document.createElement("article");
-  card.className = `cover-card ${className}`;
+  card.className = `cover-card ${className} ${track.cover ? "has-image" : ""}`;
   if (className.includes("intro-card")) {
     card.tabIndex = 0;
     card.setAttribute("aria-label", `${track.title}, ${track.artist}, ${track.releaseYear}`);
@@ -249,8 +255,9 @@ function createCoverCard(track, className) {
   card.style.setProperty("--cover-ink", track.inkColor);
   card.style.setProperty("--accent", track.accentColor);
   card.innerHTML = `
+    ${track.cover ? `<img class="cover-image" src="${track.cover}" alt="${track.title} album cover">` : ""}
     <span class="cover-code">ROOM ${playlist.indexOf(track) + 1}</span>
-    <strong>${track.title}</strong>
+    <strong class="cover-title">${track.title}</strong>
     <span class="cover-meta">
       <small>${track.artist}</small>
       <small>${track.releaseYear}</small>
@@ -352,6 +359,16 @@ function animateBars() {
     const wave = Math.abs(Math.sin(state.virtualTime * 2.7 + index * 0.63));
     bar.style.setProperty("--h", 18 + Math.round(wave * 76));
   });
+  animateStickers();
+}
+
+function animateStickers() {
+  els.stickerLayer.querySelectorAll(".image-sticker").forEach((sticker, index) => {
+    const phase = Number(sticker.dataset.phase || 0);
+    const wave = Math.abs(Math.sin(state.virtualTime * 3.2 + phase + index * 0.55));
+    sticker.style.setProperty("--pulse", (0.9 + wave * 0.32).toFixed(2));
+    sticker.style.setProperty("--bounce", `${Math.round(wave * 22)}px`);
+  });
 }
 
 function setProgress(time) {
@@ -378,14 +395,26 @@ function placeDecoration(event) {
   if (event.target.closest(".decor-item") || event.target.closest(".active-cover")) return;
 
   const rect = els.stage.getBoundingClientRect();
-  const item = document.createElement("span");
-  item.className = `decor-item ${state.mode === "emoji" ? "emoji-sticker" : "typo-sticker"}`;
+  const item = state.mode === "emoji" ? document.createElement("img") : document.createElement("span");
+  item.className = `decor-item ${state.mode === "emoji" ? "image-sticker" : "typo-sticker"}`;
   item.style.left = `${event.clientX - rect.left}px`;
   item.style.top = `${event.clientY - rect.top}px`;
   item.style.setProperty("--rot", `${Math.round(Math.random() * 18 - 9)}deg`);
-  item.textContent = state.mode === "emoji" ? state.selectedEmoji : (els.typoInput.value.trim() || "LOUDER!");
+  item.style.setProperty("--pulse", 1);
+  item.style.setProperty("--bounce", "0px");
+  if (state.mode === "emoji") {
+    item.src = randomStickerImage();
+    item.alt = "random rock sticker";
+    item.dataset.phase = (Math.random() * Math.PI * 2).toFixed(2);
+  } else {
+    item.textContent = els.typoInput.value.trim() || "LOUDER!";
+  }
   item.addEventListener("pointerdown", dragStart);
   els.stickerLayer.appendChild(item);
+}
+
+function randomStickerImage() {
+  return stickerImages[Math.floor(Math.random() * stickerImages.length)];
 }
 
 function dragStart(event) {
