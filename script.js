@@ -8,6 +8,8 @@ const playlist = [
     duration: 34,
     releaseYear: "1979",
     accentColor: "#f2e85c",
+    playerGradient: "radial-gradient(circle at 18% 18%, rgba(242, 232, 92, 0.26), transparent 30rem), radial-gradient(circle at 88% 26%, rgba(255, 36, 56, 0.18), transparent 24rem), linear-gradient(135deg, #080806, #211c10 55%, #090909)",
+    stageGradient: "radial-gradient(circle at 50% 18%, rgba(242, 232, 92, 0.28), transparent 18rem), linear-gradient(145deg, #111710, #081925 58%, #070707)",
     coverBg: "#f2e85c",
     inkColor: "#111111"
   },
@@ -19,6 +21,8 @@ const playlist = [
     duration: 38,
     releaseYear: "2025",
     accentColor: "#4f61ff",
+    playerGradient: "radial-gradient(circle at 16% 22%, rgba(79, 97, 255, 0.32), transparent 30rem), radial-gradient(circle at 86% 20%, rgba(216, 215, 226, 0.14), transparent 22rem), linear-gradient(135deg, #040613, #111a3e 54%, #050507)",
+    stageGradient: "radial-gradient(circle at 48% 16%, rgba(79, 97, 255, 0.34), transparent 19rem), linear-gradient(145deg, #071025, #111943 58%, #050607)",
     coverBg: "#d8d7e2",
     inkColor: "#2435d9"
   },
@@ -30,6 +34,8 @@ const playlist = [
     duration: 36,
     releaseYear: "2024",
     accentColor: "#ff2438",
+    playerGradient: "radial-gradient(circle at 20% 20%, rgba(255, 36, 56, 0.32), transparent 30rem), radial-gradient(circle at 88% 24%, rgba(242, 232, 92, 0.12), transparent 22rem), linear-gradient(135deg, #120405, #331015 54%, #050505)",
+    stageGradient: "radial-gradient(circle at 48% 18%, rgba(255, 36, 56, 0.32), transparent 19rem), linear-gradient(145deg, #1d0709, #130d17 58%, #050505)",
     coverBg: "#ff2438",
     inkColor: "#111111"
   },
@@ -41,6 +47,8 @@ const playlist = [
     duration: 41,
     releaseYear: "2001",
     accentColor: "#ff6b18",
+    playerGradient: "radial-gradient(circle at 18% 20%, rgba(255, 107, 24, 0.32), transparent 30rem), radial-gradient(circle at 88% 22%, rgba(242, 232, 92, 0.14), transparent 23rem), linear-gradient(135deg, #120806, #35180b 55%, #050505)",
+    stageGradient: "radial-gradient(circle at 50% 18%, rgba(255, 107, 24, 0.34), transparent 19rem), linear-gradient(145deg, #1f0b05, #122033 58%, #050505)",
     coverBg: "#ff6b18",
     inkColor: "#111111"
   },
@@ -52,6 +60,8 @@ const playlist = [
     duration: 33,
     releaseYear: "2023",
     accentColor: "#f5f3e7",
+    playerGradient: "radial-gradient(circle at 18% 22%, rgba(245, 243, 231, 0.18), transparent 29rem), radial-gradient(circle at 86% 18%, rgba(79, 97, 255, 0.18), transparent 22rem), linear-gradient(135deg, #060606, #1b1b1b 55%, #050505)",
+    stageGradient: "radial-gradient(circle at 50% 18%, rgba(245, 243, 231, 0.2), transparent 18rem), linear-gradient(145deg, #080808, #141a24 58%, #050505)",
     coverBg: "#111111",
     inkColor: "#f5f3e7"
   }
@@ -278,6 +288,8 @@ function loadTrack(index) {
   els.trackArtist.textContent = track.artist;
   els.duration.textContent = formatTime(track.duration);
   document.documentElement.style.setProperty("--accent", track.accentColor);
+  document.documentElement.style.setProperty("--player-gradient", track.playerGradient);
+  document.documentElement.style.setProperty("--stage-gradient", track.stageGradient);
   setProgress(0);
 
   document.querySelectorAll(".strip-track").forEach((button) => {
